@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kerem ❤ Yazel</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+:root{
+  --bgA:#14121a; --bgB:#2b1f3b;
+  --accent:#9d4edd; --accent2:#c77dff;
+  --glass: rgba(255,255,255,.06);
+  --stroke: rgba(255,255,255,.10);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.70);
+  --shadow: 0 18px 60px rgba(0,0,0,.35);
+  --shadow2: 0 10px 30px rgba(0,0,0,.28);
+  --r: 24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  color:var(--text);
+  background:
+    radial-gradient(1000px 650px at 20% 10%, rgba(157,78,221,.22), transparent 60%),
+    radial-gradient(900px 600px at 90% 80%, rgba(199,125,255,.12), transparent 55%),
+    linear-gradient(135deg, var(--bgA), var(--bgB));
+  min-height:100vh; overflow-x:hidden;
+}
+.particle{position:fixed;left:0;top:0;font-size:18px;opacity:.18;pointer-events:none;animation:rise linear forwards;z-index:-1}
+@keyframes rise{from{transform:translateY(110vh) translateX(0) scale(.9);opacity:0}20%{opacity:.18}to{transform:translateY(-15vh) translateX(var(--drift)) scale(1.25);opacity:0}}
+
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(10,10,14,.35);border-bottom:1px solid rgba(255,255,255,.08)}
+.navInner{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 18px rgba(157,78,221,.55)}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:13px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.05);transition:transform .15s}
+.links a:hover{transform:translateY(-1px)}
+
+main{max-width:1100px;margin:0 auto 90px;padding:0 16px;display:grid;gap:18px}
+.card{background:var(--glass);border:1px solid var(--stroke);border-radius:var(--r);box-shadow:var(--shadow);backdrop-filter:blur(14px);overflow:hidden;position:relative}
+.card::after{content:"";position:absolute;inset:-1px;background:radial-gradient(700px 280px at 20% 10%, rgba(255,255,255,.08), transparent 55%);pointer-events:none}
+.pad{padding:18px;position:relative}
+
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.05);border-radius:999px;color:rgba(255,255,255,.78);font-size:12px;width:fit-content}
+.h2{margin:0 0 8px;font-size:18px}
+.muted{margin:0;color:var(--muted);font-weight:300;line-height:1.55}
+
+a.btn,button.btn{appearance:none;border:none;cursor:pointer;padding:12px 16px;border-radius:999px;font-weight:700;letter-spacing:.2px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:rgba(255,255,255,.95);background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 14px 32px rgba(157,78,221,.25);transition:transform .15s,filter .15s}
+a.btn:hover,button.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn.secondary{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow2);font-weight:600}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:850px){.grid2{grid-template-columns:1fr}}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:stretch}
+@media(max-width:920px){.hero{grid-template-columns:1fr}}
+.cover{position:relative;border-radius:var(--r);overflow:hidden;min-height:520px;border:1px solid rgba(255,255,255,.10);box-shadow:var(--shadow2)}
+.cover img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 10% 20%, rgba(157,78,221,.22), transparent 60%),linear-gradient(180deg, rgba(0,0,0,.22), rgba(0,0,0,.55));pointer-events:none}
+.title{margin:0;font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.8px}
+.subtitle{margin:10px 0 0;color:var(--muted);font-weight:300;line-height:1.55}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+.input{
+  width:100%; padding:12px 14px; border-radius:14px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.04);
+  color:rgba(255,255,255,.9); outline:none;
+}
+
+/* ---- Modal base ---- */
+.modalWrap{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);z-index:999}
+.modal{width:min(980px,100%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:26px;box-shadow:0 25px 90px rgba(0,0,0,.45);overflow:hidden}
+.modalHead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.10)}
+.iconBtn{width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:rgba(255,255,255,.9);cursor:pointer}
+
+/* ---- Kissing game UI (barış oyunu) ---- */
+.gameBody{display:grid;grid-template-columns:1fr 320px;gap:0}
+@media(max-width:860px){.gameBody{grid-template-columns:1fr}}
+.stage{position:relative;min-height:520px;background:radial-gradient(900px 420px at 20% 10%, rgba(255,255,255,.08), transparent 50%),radial-gradient(800px 380px at 80% 80%, rgba(157,78,221,.10), transparent 55%),rgba(0,0,0,.10);overflow:hidden}
+.side{padding:16px;background:rgba(255,255,255,.04);border-left:1px solid rgba(255,255,255,.10)}
+@media(max-width:860px){.side{border-left:none;border-top:1px solid rgba(255,255,255,.10)}}
+.bar{height:12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);overflow:hidden}
+.bar>i{display:block;height:100%;width:0%;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:999px;transition:width .12s linear}
+.meter{margin:10px 0 14px}
+.help{color:var(--muted);font-weight:300;font-size:13px;line-height:1.35}
+.toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:10px 14px;border-radius:999px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.92);font-size:13px;opacity:0;transition:opacity .18s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+.couple{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);display:flex;align-items:flex-end;gap:22px;user-select:none}
+.avatar{width:150px;height:190px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);box-shadow:var(--shadow2)}
+.avatar img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.couple.kissing{animation:cuddle .35s ease-in-out infinite alternate}
+@keyframes cuddle{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.01)}}
+.couple.kissing .avatar.kerem{transform:translateX(10px) rotate(-1deg)}
+.couple.kissing .avatar.yazel{transform:translateX(-10px) rotate(1deg)}
+.heartBurst{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-size:26px;opacity:0;pointer-events:none}
+.couple.kissing .heartBurst{opacity:1;animation:burst 1s ease-in-out infinite}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(.9);opacity:0}20%{opacity:1}70%{transform:translate(-50%,-62%) scale(1.05);opacity:.95}100%{transform:translate(-50%,-72%) scale(1.1);opacity:0}}
+.observer{position:absolute;right:18px;top:18px;width:88px;height:88px;border-radius:22px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:var(--shadow2);font-size:42px;transform:translateY(-10px);opacity:0;transition:opacity .18s,transform .18s;user-select:none}
+.observer.on{opacity:1;transform:translateY(0)}
+.winOverlay{position:absolute;inset:0;display:none;background:rgba(0,0,0,.48);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:18px}
+.winCard{width:min(720px,95%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;box-shadow:0 25px 80px rgba(0,0,0,.45);padding:18px;text-align:center}
+.winImg{width:min(520px,100%);aspect-ratio:16/10;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);overflow:hidden;margin:12px auto 14px;display:grid;place-items:center;color:rgba(255,255,255,.65);font-size:13px}
+.winImg img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Simple item rows */
+.itemRow{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04)}
+.itemRow b{flex:1}
+footer{max-width:1100px;margin:0 auto 24px;padding:0 16px;color:rgba(255,255,255,.55);font-size:12px;text-align:center}
+</style>
+</head>
+
+<body>
+  <!-- LOCK SCREEN -->
+<div id="lockScreen" style="
+  position:fixed; inset:0; z-index:2000;
+  display:flex; align-items:center; justify-content:center;
+  padding:18px;
+  background: radial-gradient(900px 650px at 20% 10%, rgba(157,78,221,.22), transparent 60%),
+              radial-gradient(900px 600px at 90% 80%, rgba(199,125,255,.12), transparent 55%),
+              linear-gradient(135deg, #14121a, #2b1f3b);
+">
+  <div style="
+    width:min(520px, 100%);
+    background: rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:26px;
+    box-shadow: 0 25px 90px rgba(0,0,0,.45);
+    padding:18px;
+    backdrop-filter: blur(14px);
+  ">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,#9d4edd,#c77dff);box-shadow:0 0 18px rgba(157,78,221,.55);"></span>
+      <div style="font-weight:800;color:rgba(255,255,255,.92);">Kerem ❤ Yazel</div>
+    </div>
+
+    <h2 style="margin:10px 0 6px;color:rgba(255,255,255,.92);">Giriş</h2>
+    <p style="margin:0;color:rgba(255,255,255,.70);font-weight:300;line-height:1.5;">
+      Bu sayfa sadece bizim. Şifreyi yazınca içeri giriyorsun 😌
+    </p>
+
+    <div style="height:12px;"></div>
+
+    <input id="pwInput" type="password" placeholder="Şifre…" style="
+      width:100%;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      color:rgba(255,255,255,.92);
+      outline:none;
+      font-family:inherit;
+    ">
+
+    <div style="height:10px;"></div>
+
+    <label style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:13px;">
+      <input id="rememberMe" type="checkbox" style="transform:scale(1.15)">
+      Beni hatırla
+    </label>
+
+    <div style="height:12px;"></div>
+
+    <button id="pwBtn" style="
+      width:100%;
+      padding:12px 16px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:800;
+      color:rgba(255,255,255,.95);
+      background: linear-gradient(135deg, #9d4edd, #c77dff);
+      box-shadow: 0 14px 32px rgba(157,78,221,.25);
+    ">Giriş Yap</button>
+
+    <div id="pwErr" style="margin-top:10px;color:#ffb3c1;display:none;font-size:13px;">
+      Şifre yanlış 😅
+    </div>
+
+    <div style="margin-top:12px;color:rgba(255,255,255,.55);font-size:12px;">
+      İpucu: her şeyin başladığı gün 💫
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="navInner">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>Kerem ❤ Yazel</span>
+      <span class="pill" id="togetherPill">Birlikte: …</span>
+      <span class="pill" id="wsPill">Oda: —</span>
+    </div>
+    <div class="links">
+      <a href="#home">Home</a>
+      <a href="#countdown">Geri Sayım</a>
+      <a href="#checkin">Check-in</a>
+      <a href="#lists">Listeler</a>
+      <a href="#firsts">İlkler</a>
+      <a href="#games">Oyunlar</a>
+      <a href="#playlist">Playlist</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="card" id="home">
+    <div class="pad hero">
+      <div class="cover">
+        <img src="cover.jpg" alt="Kapak">
+      </div>
+
+      <div>
+        <div class="pill">✨ uzak mesafe couple app</div>
+        <h1 class="title">Bizim küçük evrenimiz 💫</h1>
+        <p class="subtitle">
+          06 Haziran 2023’ten beri… ve hâlâ her gün “yine seni” 💜
+          <br>Bu site: oyun + plan + check-in + listeler (ikimiz için).
+        </p>
+
+        <div class="row">
+          <a class="btn" href="https://open.spotify.com/playlist/3EbqFSFoRHIJUaNC2hidSU?si=wTEUrrmpTSWQooIlsIQFNw" target="_blank" rel="noopener">🎧 Spotify Playlist</a>
+          <button class="btn secondary" id="openKissBtn">😳 Barış Oyunu</button>
+          <button class="btn secondary" id="openSevenBtn">🃏 Pis Yedili (Uzaktan)</button>
+        </div>
+
+        <div style="height:14px"></div>
+        <div class="card" style="background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.10);box-shadow:var(--shadow2)">
+          <div class="pad">
+            <div class="h2">Rastgele Aktivite 🎲</div>
+            <p class="muted" id="activityText">Butona bas, bugün ne yapacağımızı söyleyeyim.</p>
+            <div style="height:10px"></div>
+            <button class="btn secondary" id="rollActivity">🎲 Çevir</button>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+        <div class="card" style="background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.10);box-shadow:var(--shadow2)">
+          <div class="pad">
+            <div class="h2">Oda (uzaktan ortak kullanım) 🌐</div>
+            <p class="muted">Biriniz oda oluşturur, diğeri kodla girer. Sonra her şey senkron.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+              <input class="input" id="nameInput" placeholder="İsmin (Kerem/Yazel)" style="flex:1;min-width:220px">
+              <button class="btn" id="createRoom">Oda Oluştur</button>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+              <input class="input" id="joinInput" placeholder="Oda Kodu (örn: X7K9P)" style="flex:1;min-width:220px">
+              <button class="btn secondary" id="joinRoom">Odaya Gir</button>
+            </div>
+            <div style="height:10px"></div>
+            <div class="pill">Sunucu: <span id="wsStatus">kapalı</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="countdown">
+    <div class="pad">
+      <h2 class="h2">Bir sonraki görüşmeye geri sayım ⏳</h2>
+      <p class="muted">Tarihi odada ayarlayın; ikinizde de aynı gözüksün.</p>
+      <div style="height:10px"></div>
+      <div class="grid2">
+        <div class="card" style="background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.10);box-shadow:var(--shadow2)">
+          <div class="pad">
+            <div class="h2">Tarih Ayarla</div>
+            <input class="input" id="nextMeetInput" type="datetime-local">
+            <div style="height:10px"></div>
+            <button class="btn secondary" id="setNextMeet">Kaydet</button>
+            <p class="muted" style="margin-top:10px">Not: önce aynı odaya bağlanın.</p>
+          </div>
+        </div>
+        <div class="card" style="background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.10);box-shadow:var(--shadow2)">
+          <div class="pad">
+            <div class="h2">Kalan Süre</div>
+            <div class="pill" id="countdownText">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="checkin">
+    <div class="pad">
+      <h2 class="h2">Günlük Check-in 🫶</h2>
+      <p class="muted">Bugün nasılsın? İkiniz de işaretleyin, not bırakın — odada senkron.</p>
+      <div style="height:10px"></div>
+
+      <div class="grid2">
+        <div class="card" style="background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.10);box-shadow:var(--shadow2)">
+          <div class="pad">
+            <div class="h2">Bugün</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <select class="input" id="moodSelect" style="flex:1;min-width:220px">
+                <option value="Harika 😍">Harika 😍</option>
+                <option value="İyi 🙂">İyi 🙂</option>
+                <option value="Orta 😐">Orta 😐</option>
+                <option value="Yorgun 😮‍💨">Yorgun 😮‍💨</option>
+                <option value="Özledim 🥺">Özledim 🥺</option>
+                <option value="Kızgınım 😤">Kızgınım 😤</option>
+              </select>
+              <button class="btn secondary" id="sendCheckin">Gönder</button>
+            </div>
+            <div style="height:10px"></div>
+            <textarea class="input" id="checkinNote" rows="3" placeholder="Kısa not (örn: bugün seni çok özledim)"></textarea>
+            <p class="muted" style="margin-top:10px">Not: önce odaya bağlanın.</p>
+          </div>
+        </div>
+
+        <div class="card" style="background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.10);box-shadow:var(--shadow2)">
+          <div class="pad">
+            <div class="h2">Bugünkü durumumuz</div>
+            <div id="checkinView" class="muted">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="lists">
+    <div class="pad">
+      <h2 class="h2">Ortak Listeler 🎬🗺️📺</h2>
+      <p class="muted">Film / gidilecek yer / beraber izleme linkleri. Hepsi ortak (oda içinde).</p>
+      <div style="height:10px"></div>
+
+      <div class="grid2">
+        <div class="card" style="background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.10);box-shadow:var(--shadow2)">
+          <div class="pad">
+            <h3 class="h2">İzlenecek Filmler 🍿</h3>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <input class="input" id="movieInput" placeholder="Film ekle..." style="flex:1;min-width:220px">
+              <button class="btn secondary" id="addMovie">Ekle</button>
+            </div>
+            <div id="movieList" style="margin-top:10px;display:grid;gap:8px;"></div>
+          </div>
+        </div>
+
+        <div class="card" style="background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.10);box-shadow:var(--shadow2)">
+          <div class="pad">
+            <h3 class="h2">Gidilecek Yerler 🗺️</h3>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <input class="input" id="placeInput" placeholder="Yer ekle..." style="flex:1;min-width:220px">
+              <button class="btn secondary" id="addPlace">Ekle</button>
+            </div>
+            <div id="placeList" style="margin-top:10px;display:grid;gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="card" style="background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.10);box-shadow:var(--shadow2)">
+        <div class="pad">
+          <h3 class="h2">Birlikte İzleme Linkleri 📺</h3>
+          <p class="muted">Netflix/Disney/Prime linki veya “Teleparty” gibi watch-party linki ekleyin.</p>
+          <div style="height:10px"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <input class="input" id="watchInput" placeholder="Link veya başlık ekle..." style="flex:1;min-width:220px">
+            <button class="btn secondary" id="addWatch">Ekle</button>
+          </div>
+          <div id="watchList" style="margin-top:10px;display:grid;gap:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="firsts">
+    <div class="pad">
+      <h2 class="h2">İlkler / Anılar 📌</h2>
+      <p class="muted">“İlk buluşma”, “ilk hediye”, “ilk şehir” gibi küçük kayıtlar (ortak).</p>
+      <div style="height:10px"></div>
+      <div class="grid2">
+        <div class="card" style="background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.10);box-shadow:var(--shadow2)">
+          <div class="pad">
+            <input class="input" id="firstTitle" placeholder="Başlık (örn: İlk buluşma)">
+            <div style="height:10px"></div>
+            <input class="input" id="firstDate" placeholder="Tarih (opsiyonel: 2023-06-??)">
+            <div style="height:10px"></div>
+            <textarea class="input" id="firstText" rows="3" placeholder="Kısa açıklama..."></textarea>
+            <div style="height:10px"></div>
+            <button class="btn secondary" id="addFirst">Ekle</button>
+          </div>
+        </div>
+        <div class="card" style="background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.10);box-shadow:var(--shadow2)">
+          <div class="pad">
+            <div id="firstList" style="display:grid;gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="games">
+    <div class="pad">
+      <h2 class="h2">Oyunlar 🎮</h2>
+      <p class="muted">Kızınca barış oyunu, boş vakitte Pis Yedili.</p>
+      <div style="height:10px"></div>
+      <div class="row">
+        <button class="btn secondary" id="openKissBtn2">😳 Yakalanmadan Öpüş</button>
+        <button class="btn secondary" id="openSevenBtn2">🃏 Pis Yedili</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="playlist">
+    <div class="pad">
+      <h2 class="h2">Playlist 🎧</h2>
+      <p class="muted">Sizin soundtrack’iniz.</p>
+      <div style="height:10px"></div>
+      <a class="btn" href="https://open.spotify.com/playlist/3EbqFSFoRHIJUaNC2hidSU?si=wTEUrrmpTSWQooIlsIQFNw" target="_blank" rel="noopener">🎶 Aç</a>
+    </div>
+  </section>
+</main>
+
+<footer>Kerem ❤ Yazel — uzak mesafe ama aynı evren 💜</footer>
+
+<!-- KISSING GAME MODAL -->
+<div class="modalWrap" id="kissWrap" aria-hidden="true">
+  <div class="modal">
+    <div class="modalHead">
+      <div class="h">😳 Yakalanmadan Öpüş (Barış Oyunu)</div>
+      <button class="iconBtn" id="kissClose">✕</button>
+    </div>
+
+    <div class="gameBody">
+      <div class="stage" id="stage">
+        <div class="observer" id="observer">👀</div>
+
+        <div class="couple" id="couple">
+          <div class="avatar kerem"><img src="kerem.png" alt="Kerem"></div>
+          <div class="heartBurst">💜💜💜</div>
+          <div class="avatar yazel"><img src="yazel.png" alt="Yazel"></div>
+        </div>
+
+        <div class="toast" id="toast">Basılı tutunca öpüşürler 💋</div>
+
+        <div class="winOverlay" id="winOverlay">
+          <div class="winCard">
+            <h2>Başardın! 💜</h2>
+            <p class="muted">Kimse görmedi… ödül zamanı 😌</p>
+            <div class="winImg" id="winImg"><span>jump.png eklersen burada çıkar ✨</span></div>
+            <div class="row" style="justify-content:center">
+              <button class="btn" id="playAgain">Tekrar</button>
+              <button class="btn secondary" id="closeAfterWin">Kapat</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="meter">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div style="font-weight:700;">Aşk Barı 💜</div>
+            <div class="pill"><span id="lovePct">0</span>%</div>
+          </div>
+          <div class="bar"><i id="loveBar"></i></div>
+        </div>
+
+        <div class="meter">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div style="font-weight:700;">Yakalanma 😳</div>
+            <div class="pill"><span id="susPct">0</span>%</div>
+          </div>
+          <div class="bar"><i id="susBar" style="background: linear-gradient(135deg, rgba(255,255,255,.30), rgba(0,0,0,.18));"></i></div>
+        </div>
+
+        <div class="help">
+          <b>Kontrol:</b> basılı tut → öpüş 💋<br>
+          <b>Tehlike:</b> 👀 varken öpüşürsen yakalanma artar.<br>
+          <b>Hedef:</b> Aşk %100, yakalanma < %100.
+        </div>
+
+        <div style="height:12px"></div>
+        <button class="btn secondary" id="resetBtn">Sıfırla</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PIS YEDILI MODAL -->
+<div class="modalWrap" id="sevenWrap" aria-hidden="true">
+  <div class="modal">
+    <div class="modalHead">
+      <div class="h">🃏 Pis Yedili (Gerçek Kurallar, Uzaktan 1v1)</div>
+      <button class="iconBtn" id="sevenClose">✕</button>
+    </div>
+
+    <div class="gameBody">
+      <div class="stage" style="padding:14px;">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div class="pill">Oda: <b id="roomCode">—</b></div>
+          <div class="pill">Sıra: <b id="turnText">—</b></div>
+          <div class="pill">Üst: <b id="topText">—</b> | Tür: <b id="suitText">—</b></div>
+          <div class="pill">Rakip: <b id="oppText">—</b> (<span id="oppCount">0</span>)</div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.10);box-shadow:var(--shadow2);">
+          <div class="pad">
+            <div class="h2">Senin Elin</div>
+            <div id="hand" style="display:flex;flex-wrap:wrap;gap:10px;"></div>
+
+            <div style="height:10px"></div>
+            <div class="row">
+              <button class="btn secondary" id="drawBtn">Kart Çek</button>
+              <button class="btn secondary" id="passBtn">Pas</button>
+              <button class="btn" id="restartBtn">Yeniden Başlat</button>
+            </div>
+
+            <div id="pickSuitBox" style="display:none;margin-top:12px;">
+              <div class="pill">7 attın — tür seç:</div>
+              <div class="row" style="margin-top:10px">
+                <button class="btn secondary" data-suit="H">Kupa ♥</button>
+                <button class="btn secondary" data-suit="D">Karo ♦</button>
+                <button class="btn secondary" data-suit="C">Sinek ♣</button>
+                <button class="btn secondary" data-suit="S">Maça ♠</button>
+              </div>
+            </div>
+
+            <div class="pill" id="sevenMsg" style="margin-top:12px;">Bağlanınca oyun başlar.</div>
+            <p class="muted" style="margin-top:10px">
+              Kural: Aynı tür veya aynı değer at. 7 joker → tür seç. Oynayamazsan çek; çektiğin oynanıyorsa istersen hemen oynayabilirsin.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="h2">Bağlantı</div>
+        <p class="muted">Önce Home’daki oda kısmından bağlanın.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  
+/***********************
+ * RELATION DATE
+ ***********************/
+const RELATION_START = "2023-06-06";
+const start = new Date(RELATION_START + "T00:00:00");
+const now = new Date();
+const days = Math.max(0, Math.floor((now - start) / (1000*60*60*24)));
+document.getElementById("togetherPill").textContent = `Birlikte: ${days} gün`;
+
+/***********************
+ * Particles
+ ***********************/
+const particleEmojis = ["✨","💜","💫","🌙"];
+setInterval(()=>{
+  const p=document.createElement("div");
+  p.className="particle";
+  p.textContent=particleEmojis[Math.floor(Math.random()*particleEmojis.length)];
+  p.style.left = Math.random()*100 + "vw";
+  p.style.setProperty("--drift",(Math.random()*120-60)+"px");
+  const dur = 7 + Math.random()*7;
+  p.style.animationDuration = dur + "s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(), dur*1000);
+}, 520);
+
+/***********************
+ * Random activity
+ ***********************/
+const activities = [
+  "Aynı anda aynı şarkıyı açıp 10 dk sohbet 🎧",
+  "Birbirinize 3 foto atın: bugün, yemek, manzara 📸",
+  "5 soruluk mini quiz: ‘beni ne kadar tanıyorsun?’ 😄",
+  "Beraber bir bölüm dizi (watch party linki ekleyin) 📺",
+  "Ses kaydı: 30 sn ‘bugün senden ne istiyorum’ 💬",
+  "Haritadan rastgele bir şehir seçip ‘orada date’ hayal et 🗺️",
+  "Birlikte yapılacaklar listesinden 1 madde seçin 🫶"
+];
+document.getElementById("rollActivity").addEventListener("click", ()=>{
+  const pick = activities[Math.floor(Math.random()*activities.length)];
+  document.getElementById("activityText").textContent = pick;
+});
+
+/***********************
+ * WebSocket (shared world)
+ ***********************/
+const WS_URL = (location.protocol === "https:" ? "wss://" : "ws://") + location.host;
+let ws=null, myIndex=null, currentRoom=null, lastState=null;
+
+function setWsStatus(t){ document.getElementById("wsStatus").textContent=t; }
+function setRoomPill(){
+  document.getElementById("wsPill").textContent = currentRoom ? `Oda: ${currentRoom}` : "Oda: —";
+  document.getElementById("roomCode").textContent = currentRoom || "—";
+}
+function ensureWS(){
+  if(ws && ws.readyState===WebSocket.OPEN) return;
+  ws = new WebSocket(WS_URL);
+  setWsStatus("bağlanıyor…");
+  ws.onopen = ()=> setWsStatus("bağlı ✅");
+  ws.onclose = ()=> setWsStatus("koptu ❌");
+  ws.onerror = ()=> setWsStatus("hata ❌");
+  ws.onmessage = (ev)=>{
+    const m = JSON.parse(ev.data);
+    if(m.type==="created"||m.type==="joined"){
+      currentRoom = m.room; myIndex = m.playerIndex;
+      setRoomPill();
+    }
+    if(m.type==="error"){
+      alert(m.message || "Hata");
+    }
+    if(m.type==="state"){
+      lastState = m;
+      renderShared(m.shared, m.players);
+      renderSeven(m.game);
+    }
+    if(m.type==="win"){
+      // show in seven modal msg
+      const el=document.getElementById("sevenMsg");
+      if(el) el.textContent = (m.winner===myIndex) ? "Kazandın! Ödül: 1 öpücük 💋" : "Kaybettin 😅 Ödül: barış öpücüğü yine de var 💜";
+    }
+  };
+}
+
+document.getElementById("createRoom").addEventListener("click", ()=>{
+  ensureWS();
+  const name=(document.getElementById("nameInput").value||"Player").trim();
+  ws.send(JSON.stringify({type:"create", name}));
+});
+document.getElementById("joinRoom").addEventListener("click", ()=>{
+  ensureWS();
+  const name=(document.getElementById("nameInput").value||"Player").trim();
+  const room=(document.getElementById("joinInput").value||"").trim().toUpperCase();
+  ws.send(JSON.stringify({type:"join", room, name}));
+});
+
+/***********************
+ * Shared: next meet
+ ***********************/
+function toISOFromLocalInput(v){
+  if(!v) return null;
+  // datetime-local returns "YYYY-MM-DDTHH:mm"
+  const d = new Date(v);
+  if(isNaN(d.getTime())) return null;
+  return d.toISOString();
+}
+document.getElementById("setNextMeet").addEventListener("click", ()=>{
+  if(!ws || !currentRoom) return alert("Önce odaya bağlanın.");
+  const iso = toISOFromLocalInput(document.getElementById("nextMeetInput").value);
+  ws.send(JSON.stringify({type:"shared", kind:"setNextMeet", iso: iso || ""}));
+});
+
+/***********************
+ * Shared: daily check-in
+ ***********************/
+function todayKey(){
+  const d=new Date();
+  const mm=String(d.getMonth()+1).padStart(2,"0");
+  const dd=String(d.getDate()).padStart(2,"0");
+  return `${d.getFullYear()}-${mm}-${dd}`;
+}
+document.getElementById("sendCheckin").addEventListener("click", ()=>{
+  if(!ws || !currentRoom) return alert("Önce odaya bağlanın.");
+  const mood=document.getElementById("moodSelect").value;
+  const note=document.getElementById("checkinNote").value;
+  ws.send(JSON.stringify({type:"shared", kind:"checkin", dateKey: todayKey(), mood, note}));
+});
+
+/***********************
+ * Shared lists & firsts
+ ***********************/
+function sendListAdd(listType, inputId){
+  if(!ws || !currentRoom) return alert("Önce odaya bağlanın.");
+  const el=document.getElementById(inputId);
+  const text=(el.value||"").trim();
+  if(!text) return;
+  ws.send(JSON.stringify({type:"shared", kind:"list", listType, action:"add", text}));
+  el.value="";
+}
+document.getElementById("addMovie").addEventListener("click", ()=>sendListAdd("movies","movieInput"));
+document.getElementById("addPlace").addEventListener("click", ()=>sendListAdd("places","placeInput"));
+document.getElementById("addWatch").addEventListener("click", ()=>sendListAdd("watch","watchInput"));
+
+document.getElementById("addFirst").addEventListener("click", ()=>{
+  if(!ws || !currentRoom) return alert("Önce odaya bağlanın.");
+  const title=(document.getElementById("firstTitle").value||"").trim();
+  const text=(document.getElementById("firstText").value||"").trim();
+  const date=(document.getElementById("firstDate").value||"").trim();
+  if(!title || !text) return;
+  ws.send(JSON.stringify({type:"shared", kind:"firsts", action:"add", title, text, date}));
+  document.getElementById("firstTitle").value="";
+  document.getElementById("firstText").value="";
+  document.getElementById("firstDate").value="";
+});
+
+function renderList(containerId, items, listType){
+  const box=document.getElementById(containerId);
+  box.innerHTML="";
+  items.forEach(x=>{
+    const row=document.createElement("div");
+    row.className="itemRow";
+    row.innerHTML = `<b>${escapeHtml(x.text)}</b>`;
+    const del=document.createElement("button");
+    del.className="btn secondary";
+    del.style.padding="8px 10px";
+    del.textContent="Sil";
+    del.onclick=()=>{
+      ws.send(JSON.stringify({type:"shared", kind:"list", listType, action:"remove", id:x.id}));
+    };
+    row.appendChild(del);
+    box.appendChild(row);
+  });
+}
+
+function renderFirsts(items){
+  const box=document.getElementById("firstList");
+  box.innerHTML="";
+  items.forEach(x=>{
+    const row=document.createElement("div");
+    row.className="itemRow";
+    row.style.alignItems="flex-start";
+    row.innerHTML = `<div style="flex:1">
+      <div style="font-weight:700">${escapeHtml(x.title)} ${x.date?`<span class="pill" style="margin-left:6px">${escapeHtml(x.date)}</span>`:""}</div>
+      <div class="muted" style="margin-top:6px">${escapeHtml(x.text)}</div>
+    </div>`;
+    const del=document.createElement("button");
+    del.className="btn secondary";
+    del.style.padding="8px 10px";
+    del.textContent="Sil";
+    del.onclick=()=>{
+      ws.send(JSON.stringify({type:"shared", kind:"firsts", action:"remove", id:x.id}));
+    };
+    row.appendChild(del);
+    box.appendChild(row);
+  });
+}
+
+function renderCheckin(shared, players){
+  const box=document.getElementById("checkinView");
+  const dk=todayKey();
+  const day = shared.checkins?.[dk] || {};
+  const p0 = players?.find(p=>p.index===0)?.name || "Kişi 1";
+  const p1 = players?.find(p=>p.index===1)?.name || "Kişi 2";
+
+  const a = day[0] ? `**${p0}:** ${day[0].mood} — ${day[0].note || ""}` : `**${p0}:** (henüz yok)`;
+  const b = day[1] ? `**${p1}:** ${day[1].mood} — ${day[1].note || ""}` : `**${p1}:** (henüz yok)`;
+  box.innerHTML = `<div>${md(a)}</div><div style="height:8px"></div><div>${md(b)}</div>`;
+}
+
+function renderCountdown(shared){
+  const el=document.getElementById("countdownText");
+  if(!shared.nextMeetISO){
+    el.textContent = "Tarih ayarlanmadı";
+    return;
+  }
+  const target = new Date(shared.nextMeetISO);
+  const now = new Date();
+  let diff = target - now;
+  if(diff <= 0){
+    el.textContent = "Görüşme zamanı! 💜";
+    return;
+  }
+  const d = Math.floor(diff / (1000*60*60*24)); diff -= d*86400000;
+  const h = Math.floor(diff / (1000*60*60)); diff -= h*3600000;
+  const m = Math.floor(diff / (1000*60)); diff -= m*60000;
+  el.textContent = `${d} gün ${h} saat ${m} dk`;
+}
+setInterval(()=>{ if(lastState?.shared) renderCountdown(lastState.shared); }, 1000);
+
+function renderShared(shared, players){
+  renderCountdown(shared);
+  renderCheckin(shared, players);
+
+  renderList("movieList", shared.lists?.movies || [], "movies");
+  renderList("placeList", shared.lists?.places || [], "places");
+  renderList("watchList", shared.lists?.watch || [], "watch");
+  renderFirsts(shared.firsts || []);
+}
+
+/***********************
+ * Pis Yedili UI
+ ***********************/
+const sevenWrap = document.getElementById("sevenWrap");
+document.getElementById("openSevenBtn").addEventListener("click", ()=>{ sevenWrap.style.display="flex"; ensureWS(); });
+document.getElementById("openSevenBtn2").addEventListener("click", ()=>{ sevenWrap.style.display="flex"; ensureWS(); });
+document.getElementById("sevenClose").addEventListener("click", ()=> sevenWrap.style.display="none");
+sevenWrap.addEventListener("click",(e)=>{ if(e.target===sevenWrap) sevenWrap.style.display="none"; });
+
+document.getElementById("drawBtn").addEventListener("click", ()=> ws && ws.send(JSON.stringify({type:"draw"})));
+document.getElementById("passBtn").addEventListener("click", ()=> ws && ws.send(JSON.stringify({type:"pass"})));
+document.getElementById("restartBtn").addEventListener("click", ()=> ws && ws.send(JSON.stringify({type:"restart"})));
+document.querySelectorAll("#pickSuitBox button[data-suit]").forEach(btn=>{
+  btn.addEventListener("click", ()=> ws && ws.send(JSON.stringify({type:"pickSuit", suit: btn.getAttribute("data-suit")})));
+});
+
+function prettyCard(c){
+  const suitSym = ({H:"♥",D:"♦",C:"♣",S:"♠"})[c.suit] || c.suit;
+  return `${c.rank}${suitSym}`;
+}
+function suitName(s){ return ({H:"Kupa",D:"Karo",C:"Sinek",S:"Maça"})[s] || s; }
+
+function renderSeven(g){
+  if(!g){
+    document.getElementById("sevenMsg").textContent = "Oyun başlamadı (2 kişi girince başlar).";
+    return;
+  }
+  const turnMe = (g.turn === g.you.index);
+  document.getElementById("oppText").textContent = g.opp.name || "Diğer";
+  document.getElementById("oppCount").textContent = g.opp.count ?? 0;
+  document.getElementById("turnText").textContent = turnMe ? "Sen" : "Rakip";
+  document.getElementById("topText").textContent = g.top ? prettyCard(g.top) : "—";
+  document.getElementById("suitText").textContent = suitName(g.currentSuit);
+
+  // suit pick
+  const pick = document.getElementById("pickSuitBox");
+  pick.style.display = (g.pendingSuitPick === g.you.index) ? "block" : "none";
+
+  const handEl = document.getElementById("hand");
+  handEl.innerHTML = "";
+  g.you.hand.forEach(card=>{
+    const b=document.createElement("button");
+    b.className="btn secondary";
+    b.style.padding="10px 12px";
+    b.textContent = prettyCard(card);
+    b.disabled = (!turnMe) || (g.pendingSuitPick !== null);
+    b.onclick = ()=> ws.send(JSON.stringify({type:"play", cardId: card.id}));
+    handEl.appendChild(b);
+  });
+
+  if(g.winner !== null){
+    document.getElementById("sevenMsg").textContent = (g.winner===g.you.index) ? "Kazandın! 💋" : "Kaybettin 😅";
+  }else if(!turnMe){
+    document.getElementById("sevenMsg").textContent = "Rakip oynuyor…";
+  }else if(g.pendingSuitPick === g.you.index){
+    document.getElementById("sevenMsg").textContent = "7 attın! Tür seçmelisin.";
+  }else{
+    document.getElementById("sevenMsg").textContent = g.drewThisTurn ? "Kart çektin: oynayabilir ya da Pas diyebilirsin." : "Sıra sende: oyna ya da Kart Çek.";
+  }
+}
+
+/***********************
+ * Kissing game modal + logic
+ ***********************/
+const kissWrap = document.getElementById("kissWrap");
+document.getElementById("openKissBtn").addEventListener("click", ()=> kissWrap.style.display="flex");
+document.getElementById("openKissBtn2").addEventListener("click", ()=> kissWrap.style.display="flex");
+document.getElementById("kissClose").addEventListener("click", ()=> closeKiss());
+kissWrap.addEventListener("click",(e)=>{ if(e.target===kissWrap) closeKiss(); });
+
+function closeKiss(){ kissWrap.style.display="none"; stopLoops(); }
+
+const stage = document.getElementById("stage");
+const couple = document.getElementById("couple");
+const observer = document.getElementById("observer");
+const loveBar = document.getElementById("loveBar");
+const susBar = document.getElementById("susBar");
+const lovePct = document.getElementById("lovePct");
+const susPct = document.getElementById("susPct");
+const toast = document.getElementById("toast");
+const winOverlay = document.getElementById("winOverlay");
+const winImg = document.getElementById("winImg");
+document.getElementById("resetBtn").addEventListener("click", ()=>{ resetGame(); if(!running) startLoops(); });
+document.getElementById("playAgain").addEventListener("click", ()=>{ resetGame(); startLoops(); });
+document.getElementById("closeAfterWin").addEventListener("click", closeKiss);
+
+const LOVE_GAIN=18, LOVE_DECAY=4, SUS_GAIN=30, SUS_DECAY=16;
+const LOOK_MIN=900, LOOK_MAX=1700, REST_MIN=900, REST_MAX=1700;
+
+let holding=false, looking=false, love=0, sus=0;
+let raf=null, lastT=null, lookTimer=null, running=false;
+
+function clamp(v,min,max){ return Math.max(min, Math.min(max,v)); }
+function setMeters(){
+  love=clamp(love,0,100); sus=clamp(sus,0,100);
+  loveBar.style.width=love+"%"; susBar.style.width=sus+"%";
+  lovePct.textContent=Math.round(love); susPct.textContent=Math.round(sus);
+}
+function showToast(msg){
+  toast.textContent=msg; toast.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t=setTimeout(()=>toast.classList.remove("show"),1600);
+}
+function setLooking(on){
+  looking=on; observer.classList.toggle("on", on);
+  if(on) showToast("👀 Biri bakıyor! Hemen bırak 😳");
+}
+function scheduleLook(){
+  const rest = REST_MIN + Math.random()*(REST_MAX-REST_MIN);
+  const look = LOOK_MIN + Math.random()*(LOOK_MAX-LOOK_MIN);
+  setLooking(false);
+  lookTimer=setTimeout(()=>{
+    setLooking(true);
+    lookTimer=setTimeout(()=>{ setLooking(false); scheduleLook(); }, look);
+  }, rest);
+}
+function win(){
+  running=false; winOverlay.style.display="flex";
+  winImg.innerHTML = `<span>jump.png eklersen burada çıkar ✨</span>`;
+  const img=new Image();
+  img.onload=()=>{ winImg.innerHTML=""; winImg.appendChild(img); };
+  img.src="jump.png";
+}
+function lose(){
+  running=false; showToast("Yakalandınız 😅 Tekrar!");
+  sus=100; setMeters();
+  setTimeout(()=>resetGame(),700);
+}
+function tick(t){
+  if(!running) return;
+  if(lastT==null) lastT=t;
+  const dt=(t-lastT)/1000; lastT=t;
+
+  couple.classList.toggle("kissing", holding);
+
+  if(holding){
+    love += LOVE_GAIN*dt;
+    if(looking) sus += SUS_GAIN*dt;
+    else sus -= (SUS_DECAY*0.6)*dt;
+  }else{
+    love -= LOVE_DECAY*dt;
+    sus  -= SUS_DECAY*dt;
+  }
+
+  setMeters();
+  if(love>=100){ win(); return; }
+  if(sus>=100){ lose(); return; }
+
+  raf=requestAnimationFrame(tick);
+}
+function startLoops(){
+  if(running) return;
+  running=true; winOverlay.style.display="none"; lastT=null;
+  scheduleLook();
+  raf=requestAnimationFrame(tick);
+  showToast("Basılı tut = öpüş 💋  |  👀 görünce bırak");
+}
+function stopLoops(){
+  running=false; holding=false; setLooking(false);
+  if(raf) cancelAnimationFrame(raf);
+  raf=null; lastT=null;
+  if(lookTimer) clearTimeout(lookTimer);
+  lookTimer=null;
+}
+function resetGame(){
+  love=0; sus=0; holding=false;
+  setMeters(); winOverlay.style.display="none";
+  showToast("Basılı tut = öpüş 💋  |  👀 görünce bırak");
+}
+function onDown(e){ e.preventDefault?.(); holding=true; if(!running) startLoops(); }
+function onUp(e){ e.preventDefault?.(); holding=false; }
+stage.addEventListener("pointerdown", onDown);
+stage.addEventListener("pointerup", onUp);
+stage.addEventListener("pointercancel", onUp);
+stage.addEventListener("pointerleave", onUp);
+stage.addEventListener("contextmenu",(e)=>e.preventDefault());
+
+/***********************
+ * Utilities
+ ***********************/
+function escapeHtml(s){
+  return (s||"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+}
+function md(s){
+  // super tiny markdown-ish bold
+  return escapeHtml(s).replaceAll("**","<b>").replaceAll("<b><b>","**");
+}
+// ============ PASSWORD GATE ============
+const SITE_PASSWORD = "06062023";
+const LOCK_KEY = "ky_lock_ok_v1";
+
+const lockScreen = document.getElementById("lockScreen");
+const pwInput = document.getElementById("pwInput");
+const pwBtn = document.getElementById("pwBtn");
+const pwErr = document.getElementById("pwErr");
+const rememberMe = document.getElementById("rememberMe");
+
+// (Opsiyonel) çıkış butonun varsa bağlar:
+const logoutBtn = document.getElementById("logoutBtn");
+
+function unlock(){
+  if(lockScreen) lockScreen.style.display = "none";
+  document.body.style.overflow = "auto";
+}
+function lock(){
+  if(lockScreen) lockScreen.style.display = "flex";
+  document.body.style.overflow = "hidden";
+  if(pwInput) pwInput.value = "";
+}
+function tryLogin(){
+  const val = (pwInput?.value || "").trim();
+  if(val === SITE_PASSWORD){
+    pwErr && (pwErr.style.display = "none");
+    if(rememberMe?.checked) localStorage.setItem(LOCK_KEY, "1");
+    else localStorage.removeItem(LOCK_KEY);
+    unlock();
+  }else{
+    pwErr && (pwErr.style.display = "block");
+    pwInput?.focus();
+  }
+}
+
+pwBtn?.addEventListener("click", tryLogin);
+pwInput?.addEventListener("keydown", (e)=>{ if(e.key === "Enter") tryLogin(); });
+
+logoutBtn?.addEventListener("click", (e)=>{
+  e.preventDefault();
+  localStorage.removeItem(LOCK_KEY);
+  lock();
+});
+
+// otomatik giriş (hatırla açıksa)
+if(localStorage.getItem(LOCK_KEY) === "1") unlock();
+else lock();
+
+</script>
+</body>
+
